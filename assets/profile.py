@@ -160,6 +160,32 @@ def mesh(s):  # a message hops phone to phone with no tower
     s.add("".join(f'<rect x="{x}" y="138" width="66" height="124" rx="12" fill="#14200A"/><rect x="{x + 8}" y="150" width="50" height="92" fill="#C7E83A"/>' for x in xs), '<rect class="p" x="885" y="176" width="40" height="40" fill="#E3311D" transform="translate(282 0)"/>', '<rect x="850" y="262" width="430" height="10" fill="#14200A"/>')
 
 
+def onramp(s):  # scattered records settle into one checked set
+    s.css.append("@keyframes r{0%,16%{transform:translate(var(--x),var(--y)) rotate(var(--r))}38%,92%{transform:none}100%{transform:translate(var(--x),var(--y)) rotate(var(--r))}}")
+    away = [(-30, 60, 24), (60, -30, -31), (-80, 90, 48), (90, 20, 12), (-20, -34, -52), (40, 84, 33), (-90, -20, 17), (70, 60, -44), (10, -60, 61), (-60, 30, -18), (30, -80, 38), (80, -50, -27)]
+    for i, (dx, dy, rot) in enumerate(away):
+        x, y = 880 + (i % 4) * 84, 62 + (i // 4) * 76
+        s.add(f'<rect x="{x}" y="{y}" width="64" height="56" fill="{"#2B0616" if i % 5 else "#D9381E"}" style="--x:{dx}px;--y:{dy}px;--r:{rot}deg;transform-origin:{x + 32}px {y + 28}px;animation:r 6s infinite cubic-bezier(.5,0,.1,1) {i * .05:.2f}s backwards"/>')
+
+
+def flow(s):  # one request splits into three and comes back as one
+    s.css.append(".q{animation:q 6s infinite cubic-bezier(.6,0,.2,1)}" + "".join(f"@keyframes w{i}{{0%,16%{{transform:translate(-128px,{-d}px)}}32%,58%{{transform:none}}76%,94%{{transform:translate(128px,{-d}px)}}100%{{transform:translate(-128px,{-d}px)}}}}" for i, d in enumerate((-92, 0, 92))))
+    s.add('<path d="M916 170h260M916 170L1044 78l132 92M916 170l128 92l132 -92" fill="none" stroke="#04211F" stroke-width="9"/>')
+    for i, d in enumerate((-92, 0, 92)):
+        s.add(f'<rect x="1012" y="{138 + d}" width="64" height="64" fill="#FFF3D6" style="animation:w{i} 6s infinite cubic-bezier(.6,0,.2,1)"/>')
+    s.add('<rect x="872" y="126" width="24" height="88" fill="#04211F"/><rect x="1196" y="126" width="24" height="88" fill="#04211F"/>')
+
+
+def finder(s):  # a lens passes over eighteen sources, three leads stand up
+    good = {4, 9, 15}
+    s.css.append(".z{animation:z 6s infinite cubic-bezier(.5,0,.5,1)}@keyframes z{0%,6%{transform:translateX(-190px)}50%,100%{transform:translateX(200px)}}" + "".join(f"@keyframes g{i}{{0%,{10 + i * 2.1:.0f}%{{transform:none}}{18 + i * 2.1:.0f}%,94%{{transform:scaleY(5.2)}}100%{{transform:none}}}}" for i in good))
+    for i in range(18):
+        x = 852 + i * 21
+        style = f' style="transform-origin:{x}px 272px;transform:scaleY(5.2);animation:g{i} 6s infinite cubic-bezier(.3,1.4,.5,1)"' if i in good else ""
+        s.add(f'<rect x="{x}" y="240" width="13" height="32" fill="{"#FFC21A" if i in good else "#FFE7C7"}"{style}/>')
+    s.add('<rect x="850" y="272" width="430" height="10" fill="#FFE7C7"/><g class="z"><circle cx="1036" cy="226" r="62" fill="none" stroke="#FFE7C7" stroke-width="13"/><path d="M1080 270l34 34" stroke="#FFE7C7" stroke-width="20"/></g>')
+
+
 if __name__ == "__main__":
     hero()
     tile("work-forge", "Forge", ["A Claude Code plugin that blocks", "code until you make the decision."], "#D9381E", "#FFF1E6", forge)
@@ -168,3 +194,6 @@ if __name__ == "__main__":
     tile("work-quakenet", "QuakeNet-Q", ["Picks where earthquake sensors", "go first, with a quantum circuit."], "#5A2A82", "#FFE9DA", quake)
     tile("work-bedaar", "Bedaar", ["Three minutes a night to spot", "propaganda, one lesson at a time."], "#0B2447", "#F6E7B2", bedaar)
     tile("work-bitmadwall", "BitMadWall", ["The website for a chat app that", "works with no network."], "#C7E83A", "#14200A", mesh)
+    tile("work-onramp", "Onramp", ["Messy customer data in,", "a checked AI deployment out."], "#FF8FB8", "#2B0616", onramp)
+    tile("work-workflow", "Workflow", ["Splits a messy request between", "agents, then checks the answer."], "#12B5A6", "#04211F", flow)
+    tile("work-finder", "Client Finder", ["Searches 18 sources and drafts", "the first message."], "#6B3A1E", "#FFE7C7", finder)

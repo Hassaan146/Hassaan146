@@ -15,6 +15,10 @@ It teaches you the choice, waits for your answer, records it, and only then lets
 /plugin install forge@forge-marketplace
 ```
 
+<img src="assets/work-onramp.svg" width="100%" alt="Onramp, messy customer data in, a checked AI deployment out. Scattered blocks settle into one ordered grid." />
+
+It merges duplicate customers, builds a knowledge graph, answers questions with sources, and shows where every number came from. The code goes public after final testing.
+
 <a href="https://ai-travel-planner-crig.vercel.app"><img src="assets/work-skyelite.svg" width="100%" alt="SkyElite rules out trips you can't take, then ranks the ones you can. Most dots shrink away and three grow." /></a>
 
 Third place, National AI Hackathon, built with a team. A 7-step LangGraph pipeline checks passport, visa, budget, and safety. [Try it](https://ai-travel-planner-crig.vercel.app) or [read the code](https://github.com/Hassaan146/ai-travel-planner).
@@ -47,8 +51,6 @@ Built during my internship at Tashi Technologies, where I also built [tashitech.
 **Arbisoft**, AI engineering intern, June to August 2026. Forge was my final project.<br/>
 **Tashi Technologies**, UI/UX intern, July to August 2026.
 
-## Now
+## Talk to me
 
-Building **Onramp**, an engine that takes messy customer data to a working AI deployment, where every number traces back to its source.
-
-If you have a problem like that, [tell me what's stuck](mailto:muhammadhassaanulmustafa@gmail.com).
+If you have messy data, a stuck AI project, or a role to fill, [tell me about it](mailto:muhammadhassaanulmustafa@gmail.com).

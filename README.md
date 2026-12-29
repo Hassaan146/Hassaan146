@@ -19,6 +19,15 @@ It teaches you the choice, waits for your answer, records it, and only then lets
 
 It merges duplicate customers, builds a knowledge graph, answers questions with sources, and shows where every number came from. The code goes public after final testing.
 
+<a href="https://github.com/Hassaan146/ai-app-survival-kit"><img src="assets/work-survival-kit.svg" width="100%" alt="Survival Kit, 31 checks before you ship an app that AI helped you build. Squares fill in and the last one turns green." /></a>
+
+AI tools skip the boring parts, like login limits and backups. This makes them check. [Read the 31 rules](https://github.com/Hassaan146/ai-app-survival-kit), or install it in Claude Code:
+
+```
+/plugin marketplace add Hassaan146/ai-app-survival-kit
+/plugin install ai-app-survival-kit@ai-app-survival-kit
+```
+
 <a href="https://ai-travel-planner-crig.vercel.app"><img src="assets/work-skyelite.svg" width="100%" alt="SkyElite rules out trips you can't take, then ranks the ones you can. Most dots shrink away and three grow." /></a>
 
 Third place, National AI Hackathon, built with a team. A 7-step LangGraph pipeline checks passport, visa, budget, and safety. [Try it](https://ai-travel-planner-crig.vercel.app) or [read the code](https://github.com/Hassaan146/ai-travel-planner).
@@ -45,6 +54,7 @@ Built during my internship at Tashi Technologies, where I also built [tashitech.
 - [AI Client Finder](https://ai-client-finder.vercel.app) searches 18 sources for leads and drafts the first message. [Code](https://github.com/Hassaan146/ai-client-finder)
 - [AI Fashion Sales Assistant](https://ai-fashion-sales-assistant.vercel.app) takes a customer from hello to a confirmed order. [Code](https://github.com/Hassaan146/ai-fashion-sales-assistant)
 - [AI Employee OS](https://ai-employee-os.vercel.app) is an office console with five AI assistants, built with a team. [Code](https://github.com/Hassaan146/ai-employee-os)
+- [Claude Skills](https://github.com/Hassaan146/claude-skills) is my collection of skills for Claude, sorted into bundles you can install.
 
 ## Where I've worked
 

@@ -186,6 +186,24 @@ def finder(s):  # a lens passes over eighteen sources, three leads stand up
     s.add('<rect x="850" y="272" width="430" height="10" fill="#FFE7C7"/><g class="z"><circle cx="1036" cy="226" r="62" fill="none" stroke="#FFE7C7" stroke-width="13"/><path d="M1080 270l34 34" stroke="#FFE7C7" stroke-width="20"/></g>')
 
 
+def kit(s):  # thirty-one checks fill in, and the last one opens the gate
+    s.css.append("@keyframes c{0%,4%{transform:scale(.3)}9%,94%{transform:none}100%{transform:scale(.3)}}@keyframes e{0%,58%{fill:#E3311D}60%,96%{fill:#19B65B}100%{fill:#E3311D}}")
+    for i in range(31):
+        x, y, last = 862 + (i % 8) * 46, 74 + (i // 8) * 52, i == 30
+        s.add(f'<rect x="{x}" y="{y}" width="34" height="34" fill="{"#19B65B" if last else "#F4F1D8" if i < 18 else "#FFC21A"}" style="transform-origin:{x + 17}px {y + 17}px;animation:{"e 7s infinite steps(1)" if last else f"c 7s infinite cubic-bezier(.3,1.5,.5,1) {i * .11:.2f}s backwards"}"/>')
+
+
+def shelf(s):  # loose skills sort themselves into bundles
+    colours = ["#FFC21A", "#FF8FB8", "#12B5A6", "#D9381E"]
+    s.css.append("@keyframes v{0%,14%{transform:translate(var(--x),var(--y))}40%,92%{transform:none}100%{transform:translate(var(--x),var(--y))}}")
+    order = [(i * 11 + 5) % 28 for i in range(28)]
+    for i in range(28):
+        x, y = 862 + (i % 7) * 52, 58 + (i // 7) * 58
+        o = order[i]
+        dx, dy = 862 + (o % 7) * 52 - x, 58 + (o // 7) * 58 - y
+        s.add(f'<rect x="{x}" y="{y}" width="38" height="44" fill="{colours[i // 7]}" style="--x:{dx}px;--y:{dy}px;animation:v 7s infinite cubic-bezier(.6,0,.2,1) {(i % 7) * .05:.2f}s backwards"/>')
+
+
 if __name__ == "__main__":
     hero()
     tile("work-forge", "Forge", ["A Claude Code plugin that blocks", "code until you make the decision."], "#D9381E", "#FFF1E6", forge)
@@ -197,3 +215,5 @@ if __name__ == "__main__":
     tile("work-onramp", "Onramp", ["Messy customer data in,", "a checked AI deployment out."], "#FF8FB8", "#2B0616", onramp)
     tile("work-workflow", "Workflow", ["Splits a messy request between", "agents, then checks the answer."], "#12B5A6", "#04211F", flow)
     tile("work-finder", "Client Finder", ["Searches 18 sources and drafts", "the first message."], "#6B3A1E", "#FFE7C7", finder)
+    tile("work-survival-kit", "Survival Kit", ["31 checks before you ship", "an app that AI helped you build."], "#3B4A1F", "#F4F1D8", kit)
+    tile("work-skills", "Claude Skills", ["Hundreds of skills, sorted into", "bundles you can install."], "#231A4D", "#F1ECFF", shelf)

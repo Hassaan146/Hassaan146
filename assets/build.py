@@ -250,8 +250,7 @@ if __name__ == "__main__":
     # The workstation is style-independent: one drawing, reused by every style.
     (OUT / "desk.svg").write_text(desk(), encoding="utf-8")
     keep.add("desk.svg")
-    # Hand-drawn, not generated: the README's header art. Listed so the sweep
-    # below does not delete files it never wrote.
+    # Hand-drawn, not generated. Listed so the geometry check covers them.
     keep.update({"banner-dark.svg", "banner-light.svg"})
     if hasattr(style, "canvas"):
         # one sheet. It carries the live numbers, so a failed fetch leaves the
@@ -281,8 +280,13 @@ if __name__ == "__main__":
             sig.write_text(style.signals(s), encoding="utf-8")
         keep.add(sig.name)
 
+    # Clear leftovers from a previous STYLE, but only files this script draws.
+    # Hand-made art (gate.svg, work-*.svg, anything added later) is never touched.
+    generated = {"canvas.svg", "hero.svg", "principles.svg", "signoff.svg",
+                 "asked.svg", "contributions.svg", "signals.svg"}
     for old in OUT.glob("*.svg"):
-        if old.name not in keep:
+        ours = old.name in generated or old.name.startswith("sys-")
+        if ours and old.name not in keep:
             old.unlink()
             print("  removed %s" % old.name)
 
